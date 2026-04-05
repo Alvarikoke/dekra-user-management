@@ -1,0 +1,48 @@
+<section class="app-page app-page--hero">
+  <div class="app-hero-copy">
+    <span class="app-eyebrow">Secure Access</span>
+    <h1>Manage people, not messy screens.</h1>
+    <p>
+      Sign in to a cleaner workspace for creating users, updating profiles, and keeping account
+      access under control.
+    </p>
+
+    <div class="app-chip-list">
+      <span class="app-chip">Focused workflows</span>
+      <span class="app-chip">Consistent components</span>
+      <span class="app-chip">Accessible contrast</span>
+    </div>
+  </div>
+
+  <mat-card class="app-card app-card--auth">
+    <mat-card-content>
+      <div class="app-section-heading">
+        <span class="app-eyebrow">Welcome Back</span>
+        <h2>Sign in</h2>
+        <p>Enter your credentials to access the user management console.</p>
+      </div>
+
+      <form class="app-form" [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="app-form-grid app-form-grid--single">
+          <mat-form-field appearance="outline" class="app-form-field app-form-field--full">
+            <mat-label>Username</mat-label>
+            <input matInput formControlName="username" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="app-form-field app-form-field--full">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" formControlName="password" />
+          </mat-form-field>
+        </div>
+
+        @if (error) {
+          <div class="app-inline-message app-inline-message--error">{{ error }}</div>
+        }
+
+        <div class="app-form-actions">
+          <app-ui-button type="submit" label="Sign In" color="accent" [disabled]="loginForm.invalid"></app-ui-button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</section>

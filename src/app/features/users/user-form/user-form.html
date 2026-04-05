@@ -1,0 +1,48 @@
+<section class="app-page app-page--narrow">
+  <div class="app-page__header">
+    <div class="app-page__intro">
+      <span class="app-eyebrow">{{ userId ? 'Update Record' : 'New Record' }}</span>
+      <h1>{{ userId ? 'Edit User' : 'Create User' }}</h1>
+      <p>
+        {{
+          userId
+            ? 'Adjust account details and save your changes with the same shared form styles used across the app.'
+            : 'Capture the required details to add a new account using the centralized form system.'
+        }}
+      </p>
+    </div>
+  </div>
+
+  <mat-card class="app-card">
+    <mat-card-content>
+      <form class="app-form" [formGroup]="dynamicForm" (ngSubmit)="onSubmit()">
+        <div class="app-form-grid">
+          @for (field of formConfig; track field.name) {
+            <div class="app-form-field" [class.app-form-field--full]="field.type === 'checkbox' || field.type === 'email'">
+              @if (field.type !== 'checkbox') {
+                <mat-form-field appearance="outline" class="app-form-field__control">
+                  <mat-label>{{ field.label }}</mat-label>
+                  <input matInput [type]="field.type" [formControlName]="field.name" [attr.maxlength]="field.maxLength ?? null" />
+                  @if (hasError(field.name)) {
+                    <mat-error>
+                      {{ getErrorMessage(field) }}
+                    </mat-error>
+                  }
+                </mat-form-field>
+              } @else {
+                <div class="app-checkbox-field">
+                  <mat-checkbox [formControlName]="field.name">{{ field.label }}</mat-checkbox>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="app-form-actions app-form-actions--split">
+          <app-ui-button type="button" label="Cancel" color="plain" (onClick)="cancel()"></app-ui-button>
+          <app-ui-button type="submit" label="Save User" color="accent"></app-ui-button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</section>

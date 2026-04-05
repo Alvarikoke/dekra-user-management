@@ -1,0 +1,56 @@
+@if (popupService.popup(); as popup) {
+  <div class="app-popup" aria-live="assertive">
+    <div class="app-popup__backdrop" (click)="close()"></div>
+
+    <section
+      class="app-popup__panel"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-labelledby]="'app-popup-title'"
+      [attr.aria-describedby]="popup.message ? 'app-popup-message' : null">
+      <div class="app-popup__header">
+        <div class="app-popup__copy">
+          @if (popup.eyebrow) {
+            <div class="app-popup__eyebrow">{{ popup.eyebrow }}</div>
+          }
+
+          <h2 id="app-popup-title">{{ popup.title }}</h2>
+
+          @if (popup.message) {
+            <p id="app-popup-message">{{ popup.message }}</p>
+          }
+        </div>
+
+        @if (popup.statusLabel) {
+          <span class="app-status-pill" [class.app-status-pill--inactive]="popup.statusInactive">
+            {{ popup.statusLabel }}
+          </span>
+        }
+      </div>
+
+      @if (popup.rows?.length) {
+        <dl class="app-popup__rows">
+          @for (row of popup.rows; track row.label + ':' + row.value) {
+            <div class="app-popup__row">
+              <dt>{{ row.label }}</dt>
+              <dd>{{ row.value }}</dd>
+            </div>
+          }
+        </dl>
+      }
+
+      <div class="app-popup__actions">
+        @if (popup.dismissLabel) {
+          <app-ui-button [label]="popup.dismissLabel" color="plain" (onClick)="close()"></app-ui-button>
+        }
+
+        @for (action of popup.actions ?? []; track action.label + ':' + $index) {
+          <app-ui-button
+            [label]="action.label"
+            [color]="action.color || 'accent'"
+            (onClick)="runAction(action)"></app-ui-button>
+        }
+      </div>
+    </section>
+  </div>
+}

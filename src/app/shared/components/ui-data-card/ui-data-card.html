@@ -1,0 +1,32 @@
+<article class="app-card app-data-card">
+  <div class="app-data-card__header">
+    <div class="app-data-card__copy">
+      @if (eyebrow) {
+      <span class="app-eyebrow">{{ eyebrow }}</span>
+      }
+      <h3>{{ title }}</h3>
+      @if (description) {
+      <p>{{ description }}</p>
+      }
+    </div>
+
+    @if (statusLabel) {
+    <span class="app-status-pill" [class.app-status-pill--inactive]="statusInactive">
+      {{ statusLabel }}
+    </span>
+    }
+  </div>
+
+  <dl class="app-data-card__rows">
+    @for (row of rows; track row.label + ':' + row.value) {
+    <div class="app-data-card__row">
+      <dt>{{ row.label }}</dt>
+      <dd>{{ row.value }}</dd>
+    </div>
+    }
+  </dl>
+
+  <div class="app-data-card__actions">
+    <ng-content select="[card-actions]"></ng-content>
+  </div>
+</article>

@@ -1,0 +1,115 @@
+<section class="app-page">
+    <div class="app-page__header">
+        <div class="app-page__intro">
+            <span class="app-eyebrow">Control Center</span>
+            <h1>Users</h1>
+            <p>Review accounts, update profile details, and manage access from one workspace.</p>
+        </div>
+
+        <div class="app-user-list__header-actions">
+            <label class="app-user-list__search">
+                <span class="app-user-list__search-icon" aria-hidden="true"></span>
+                <input
+                    class="app-user-list__search-input"
+                    type="search"
+                    [value]="searchTerm"
+                    placeholder="Search by username, name, surnames or email"
+                    (input)="onSearchInput($event)" />
+            </label>
+            <app-ui-button label="Add User" color="accent" (onClick)="createUser()"></app-ui-button>
+        </div>
+    </div>
+
+    <section class="app-card app-card--table">
+        <div class="app-card__topline">
+            <div class="app-section-heading app-section-heading--compact">
+                <span class="app-eyebrow">Directory</span>
+                <h2>All Accounts</h2>
+                <p>{{ users.length }} registered account{{ users.length === 1 ? '' : 's' }}</p>
+            </div>
+        </div>
+
+        @if (isUsersLoading) {
+            <div class="app-loading-state app-loading-state--inline" aria-busy="true" aria-live="polite" role="status">
+                <div class="app-loading-state__card">
+                    <div class="app-loading-state__spinner" aria-hidden="true"></div>
+                    <div class="app-loading-state__copy">
+                        <span class="app-loading-state__title">Please wait</span>
+                        <span class="app-loading-state__subtitle">{{ usersLoadingSubtitle }}</span>
+                    </div>
+                </div>
+            </div>
+        } @else if (!hasUsers) {
+            <div class="app-empty-state app-user-list__empty-state">
+                <h1>No users found</h1>
+                <p>Create the first account to start managing users from this workspace.</p>
+            </div>
+        } @else if (!hasFilteredUsers) {
+            <div class="app-empty-state app-user-list__empty-state">
+                <h1>No users match the searched term</h1>
+                <p>Try another username, name, surnames, or email.</p>
+            </div>
+        } @else {
+        <div class="app-user-list__desktop app-table-shell">
+            <table mat-table [dataSource]="users" class="app-table">
+                <ng-container matColumnDef="username">
+                    <th mat-header-cell *matHeaderCellDef>Username</th>
+                    <td mat-cell *matCellDef="let user">{{ user.username }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef>Name</th>
+                    <td mat-cell *matCellDef="let user">{{ user.name }} {{ user.surnames }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef>Email</th>
+                    <td mat-cell *matCellDef="let user">{{ user.email }}</td>
+                </ng-container>
+
+                <ng-container matColumnDef="active">
+                    <th mat-header-cell *matHeaderCellDef>Status</th>
+                    <td mat-cell *matCellDef="let user">
+                        <span class="app-status-pill" [class.app-status-pill--inactive]="!user.active">
+                            {{ user.active ? 'Active' : 'Inactive' }}
+                        </span>
+                    </td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr
+                    mat-row
+                    *matRowDef="let row; columns: displayedColumns"
+                    class="app-user-list__row"
+                    tabindex="0"
+                    [attr.aria-label]="'View details for ' + row.username"
+                    (click)="openUserDetails(row)"
+                    (keydown.enter)="openUserDetails(row)"
+                    (keydown.space)="onUserSelectFromKeyboard($event, row)"></tr>
+            </table>
+        </div>
+
+        <div class="app-user-list__mobile">
+            <div class="app-user-list__cards">
+                @for (item of userCards; track item.user.id ?? $index) {
+                    <div
+                        class="app-user-list__card-trigger"
+                        role="button"
+                        tabindex="0"
+                        [attr.aria-label]="'View details for ' + item.user.username"
+                        (click)="openUserDetails(item.user)"
+                        (keydown.enter)="openUserDetails(item.user)"
+                        (keydown.space)="onUserSelectFromKeyboard($event, item.user)">
+                        <app-ui-data-card
+                            [eyebrow]="item.user.username"
+                            [title]="item.fullName"
+                            [statusLabel]="item.user.active ? 'Active' : 'Inactive'"
+                            [statusInactive]="!item.user.active"
+                            [rows]="item.rows"></app-ui-data-card>
+                    </div>
+                }
+            </div>
+        </div>
+        }
+    </section>
+</section>

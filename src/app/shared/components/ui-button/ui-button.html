@@ -1,0 +1,11 @@
+<button
+  mat-flat-button
+  class="app-button"
+  [class.app-button--accent]="color === 'accent'"
+  [class.app-button--plain]="color === 'plain'"
+  [class.app-button--warn]="color === 'warn'"
+  [disabled]="disabled"
+  [type]="type"
+  (click)="handleClick()">
+  {{ label }}
+</button>

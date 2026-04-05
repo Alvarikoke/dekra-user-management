@@ -1,0 +1,43 @@
+<div class="app-shell">
+	<div class="app-shell__glow app-shell__glow--primary"></div>
+	<div class="app-shell__glow app-shell__glow--secondary"></div>
+
+	<div class="app-shell__content">
+		<header class="app-shell__header">
+			<div class="app-brand">
+				<span class="app-brand__badge">
+					<img class="app-brand__logo" src="images/headerLogo.svg" alt="Dekra logo" />
+				</span>
+
+				<div class="app-brand__copy">
+					<span class="app-brand__title">Dekra User Management</span>
+					<span class="app-brand__subtitle">{{ welcomeMessage }}</span>
+				</div>
+			</div>
+
+			@if (showLogout) {
+			<div class="app-shell__header-actions">
+				<app-ui-button label="Logout" color="plain" (onClick)="logout()"></app-ui-button>
+			</div>
+			}
+		</header>
+
+		<main class="app-shell__main">
+			<router-outlet></router-outlet>
+		</main>
+	</div>
+
+	<app-ui-popup></app-ui-popup>
+
+	@if (loadingService.isBlockingLoading()) {
+	<div class="app-loading-state app-loading-state--blocking" aria-busy="true" aria-live="polite" role="status">
+		<div class="app-loading-state__card">
+			<div class="app-loading-state__spinner" aria-hidden="true"></div>
+			<div class="app-loading-state__copy">
+				<span class="app-loading-state__title">Please wait</span>
+				<span class="app-loading-state__subtitle">{{ loadingService.getBlockingSubtitle() }}</span>
+			</div>
+		</div>
+	</div>
+	}
+</div>
